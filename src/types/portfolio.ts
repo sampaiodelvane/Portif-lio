@@ -24,6 +24,8 @@ export interface PortfolioProject {
   demoUrl?: string
   /** Texto provisório, ainda não revisado pelo autor. */
   draft?: boolean
+  /** Exemplo de solução baseado em projeto acadêmico. */
+  academic?: boolean
   /** Projeto de cliente: nome genérico, sem links públicos (o endereço revelaria o cliente). */
   confidential?: boolean
 }

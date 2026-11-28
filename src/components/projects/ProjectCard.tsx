@@ -77,7 +77,7 @@ export function ProjectCard({
         ) : githubLoading ? (
           <Skeleton className="h-3.5 w-32" />
         ) : (
-          <span>Código aberto no GitHub</span>
+          <span>Código aberto</span>
         )}
       </div>
     </article>

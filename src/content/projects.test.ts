@@ -38,6 +38,28 @@ describe('catálogo de projetos', () => {
     }
   })
 
+  it('projetos acadêmicos aparecem como exemplos de solução, sem o nome da instituição', () => {
+    const academic = PORTFOLIO_PROJECTS.filter((p) => p.academic)
+    expect(academic.length).toBeGreaterThan(0)
+    for (const project of academic) {
+      expect(project.context, project.slug).toBe(
+        'Exemplo de solução · baseado em projeto acadêmico',
+      )
+    }
+    for (const project of PORTFOLIO_PROJECTS) {
+      const texts = [
+        project.title,
+        project.context,
+        project.summary,
+        project.description,
+        project.repoName,
+        project.liveUrl ?? '',
+        ...project.features,
+      ]
+      expect(texts.join(' ').toLowerCase(), project.slug).not.toContain('fiap')
+    }
+  })
+
   it('busca por slug ignora maiúsculas', () => {
     expect(findProjectBySlug('TerraVis')?.title).toBe('TerraVis')
     expect(findProjectBySlug('nao-existe')).toBeUndefined()
