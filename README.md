@@ -348,4 +348,4 @@ Antes da ativação, as mensagens ficam só no painel.
 - [x] Web Analytics e Speed Insights ativos no painel da Vercel
 - [x] Repositório no GitHub com o CI verde
 - [x] Formulário ativado no FormSubmit e testado em produção (e-mail recebido)
-- [ ] (Opcional) Supabase configurado
+- [x] Supabase em produção (projeto em São Paulo, RLS conferido, cadastro público desligado)
