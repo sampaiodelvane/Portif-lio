@@ -5,6 +5,7 @@ export const DEMO_KEYS = {
   messages: 'portfolio-demo:messages',
   featured: 'portfolio-demo:featured',
   session: 'portfolio-demo:session',
+  quotes: 'portfolio-demo:quotes',
 }
 
 export function seedDemoSession({ expired = false } = {}) {

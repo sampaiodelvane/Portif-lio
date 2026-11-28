@@ -19,6 +19,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
   localStorage.clear()
+  sessionStorage.clear()
   document.documentElement.className = ''
   document.documentElement.removeAttribute('style')
   vi.restoreAllMocks()

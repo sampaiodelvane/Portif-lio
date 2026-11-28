@@ -13,6 +13,8 @@ import { ROUTE_PATHS } from '@/routes/route-paths'
 const ProjectsPage = lazy(pageLoaders.projects)
 const ProjectDetailPage = lazy(pageLoaders.projectDetail)
 const ContactPage = lazy(pageLoaders.contact)
+const QuotePage = lazy(pageLoaders.quote)
+const QuoteRoadmapPage = lazy(pageLoaders.quoteRoadmap)
 const LoginPage = lazy(pageLoaders.login)
 const DashboardPage = lazy(pageLoaders.dashboard)
 const NotFoundPage = lazy(pageLoaders.notFound)
@@ -39,6 +41,8 @@ export const appRoutes: RouteObject[] = [
           { path: ROUTE_PATHS.projects, element: <ProjectsPage /> },
           { path: ROUTE_PATHS.projectDetail, element: <ProjectDetailPage /> },
           { path: ROUTE_PATHS.contact, element: <ContactPage /> },
+          { path: ROUTE_PATHS.quote, element: <QuotePage /> },
+          { path: ROUTE_PATHS.quoteRoadmap, element: <QuoteRoadmapPage /> },
           {
             element: <AuthBoundary />,
             children: [

@@ -3,7 +3,7 @@ import { ROUTE_PATHS } from '@/routes/route-paths'
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line print:hidden">
       <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-6 text-sm text-muted sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} · Portfólio</p>
         <div className="flex items-center gap-4">

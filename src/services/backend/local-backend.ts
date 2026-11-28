@@ -3,6 +3,7 @@ import { isTest } from '@/lib/build-mode'
 import type { AdminBackend, PublicBackend } from '@/services/backend/backend-types'
 import type { AuthUser } from '@/types/auth'
 import type { ContactMessage, FeaturedProject } from '@/types/contact'
+import type { QuoteRequest } from '@/types/quote'
 
 /**
  * Backend de DEMONSTRAÇÃO: tudo fica no localStorage do próprio visitante.
@@ -14,6 +15,7 @@ const KEYS = {
   messages: 'portfolio-demo:messages',
   featured: 'portfolio-demo:featured',
   session: 'portfolio-demo:session',
+  quotes: 'portfolio-demo:quotes',
 }
 
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000
@@ -75,6 +77,17 @@ export const localPublicBackend: PublicBackend = {
 
   async listFeatured() {
     return read<FeaturedProject[]>(KEYS.featured, [])
+  },
+
+  async createQuote(input) {
+    await delay()
+    const quotes = read<QuoteRequest[]>(KEYS.quotes, [])
+    const quote: QuoteRequest = {
+      ...input,
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+    }
+    write(KEYS.quotes, [quote, ...quotes])
   },
 }
 
@@ -139,6 +152,21 @@ export const localAdminBackend: AdminBackend = {
     write(
       KEYS.featured,
       slugs.map((slug, position) => ({ slug, position })),
+    )
+  },
+
+  async listQuotes() {
+    requireSession()
+    await delay()
+    return read<QuoteRequest[]>(KEYS.quotes, [])
+  },
+
+  async deleteQuote(id) {
+    requireSession()
+    const quotes = read<QuoteRequest[]>(KEYS.quotes, [])
+    write(
+      KEYS.quotes,
+      quotes.filter((q) => q.id !== id),
     )
   },
 }

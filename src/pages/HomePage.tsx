@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 import { Link } from 'react-router'
 import { ProjectGridSkeleton } from '@/components/projects/ProjectGrid'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { preloadOnIntent } from '@/routes/page-loaders'
 import { ROUTE_PATHS } from '@/routes/route-paths'
 
 // A vitrine fica abaixo da dobra e puxa Zod + serviço do GitHub: carrega depois do hero.
@@ -39,8 +40,15 @@ export default function HomePage() {
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
           <Link
-            to={ROUTE_PATHS.contact}
+            to={ROUTE_PATHS.quote}
+            {...preloadOnIntent('quote')}
             className="inline-flex items-center rounded-md border border-line px-5 py-3 transition-colors hover:bg-surface"
+          >
+            Montar orçamento
+          </Link>
+          <Link
+            to={ROUTE_PATHS.contact}
+            className="inline-flex items-center rounded-md px-5 py-3 underline-offset-4 transition-colors hover:underline"
           >
             Entrar em contato
           </Link>

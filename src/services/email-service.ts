@@ -10,20 +10,12 @@ interface FormSubmitResponse {
   message?: string
 }
 
-export async function sendContactEmail(inbox: string, input: ContactInput): Promise<void> {
+/** Cada campo vira uma linha da tabela no e-mail (template "table"). */
+export async function postToInbox(inbox: string, fields: Record<string, string>): Promise<void> {
   const response = await fetch(`${FORMSUBMIT_ENDPOINT}${encodeURIComponent(inbox)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      name: input.name,
-      // O campo "email" vira o Reply-To: responder o e-mail responde ao visitante.
-      email: input.email,
-      subject: input.subject || 'Sem assunto',
-      message: input.message,
-      _subject: `[Portfólio] ${input.subject || `Mensagem de ${input.name}`}`,
-      _template: 'table',
-      _captcha: 'false',
-    }),
+    body: JSON.stringify({ ...fields, _template: 'table', _captcha: 'false' }),
   })
   if (!response.ok) throw new Error(`FormSubmit respondeu ${response.status}`)
 
@@ -31,4 +23,15 @@ export async function sendContactEmail(inbox: string, input: ContactInput): Prom
   if (String(body.success) !== 'true') {
     throw new Error(body.message ?? 'FormSubmit não confirmou o envio')
   }
+}
+
+export function sendContactEmail(inbox: string, input: ContactInput): Promise<void> {
+  return postToInbox(inbox, {
+    name: input.name,
+    // O campo "email" vira o Reply-To: responder o e-mail responde ao visitante.
+    email: input.email,
+    subject: input.subject || 'Sem assunto',
+    message: input.message,
+    _subject: `[Portfólio] ${input.subject || `Mensagem de ${input.name}`}`,
+  })
 }
