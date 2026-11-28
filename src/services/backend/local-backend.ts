@@ -1,14 +1,18 @@
-import { BackendError, DEMO_CREDENTIALS } from '@/lib/backend-error'
+import { ADMIN_ACCESS } from '@/content/admin-access'
+import { BackendError } from '@/lib/backend-error'
 import { isTest } from '@/lib/build-mode'
+import { verifyAdminLogin } from '@/lib/password-hash'
 import type { AdminBackend, PublicBackend } from '@/services/backend/backend-types'
 import type { AuthUser } from '@/types/auth'
 import type { ContactMessage, FeaturedProject } from '@/types/contact'
 import type { QuoteRequest } from '@/types/quote'
 
 /**
- * Backend de DEMONSTRAÇÃO: tudo fica no localStorage do próprio visitante.
- * Não é segurança real (a senha está no bundle) e não precisa ser: cada pessoa só
- * enxerga os dados do próprio navegador. Em produção com dados reais, use Supabase.
+ * Backend LOCAL (sem Supabase): tudo fica no localStorage do próprio visitante.
+ * A senha é conferida no navegador contra um hash PBKDF2 (content/admin-access.ts, gerado por
+ * `npm run admin:senha`): barra o login, mas quem sabe programar consegue contornar. Não expõe
+ * nada, porque cada pessoa só enxerga os dados do próprio navegador. Dados compartilhados entre
+ * aparelhos e segurança de verdade: Supabase.
  */
 
 const KEYS = {
@@ -19,7 +23,6 @@ const KEYS = {
 }
 
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000
-const DEMO_USER: AuthUser = { id: 'demo-user', email: DEMO_CREDENTIALS.email }
 
 interface StoredSession {
   user: AuthUser
@@ -103,13 +106,16 @@ export const localAdminBackend: AdminBackend = {
 
   async signIn(email, password) {
     await delay()
-    const valid =
-      email.trim().toLowerCase() === DEMO_CREDENTIALS.email &&
-      password === DEMO_CREDENTIALS.password
-    if (!valid) throw new BackendError('invalid-credentials', 'E-mail ou senha inválidos')
-    write(KEYS.session, { user: DEMO_USER, expiresAt: Date.now() + SESSION_TTL_MS })
-    notify(DEMO_USER)
-    return DEMO_USER
+    if (!ADMIN_ACCESS) {
+      throw new BackendError('not-configured', 'Senha do painel não definida (npm run admin:senha)')
+    }
+    if (!(await verifyAdminLogin(ADMIN_ACCESS, email, password))) {
+      throw new BackendError('invalid-credentials', 'E-mail ou senha inválidos')
+    }
+    const user: AuthUser = { id: 'admin', email: ADMIN_ACCESS.email }
+    write(KEYS.session, { user, expiresAt: Date.now() + SESSION_TTL_MS })
+    notify(user)
+    return user
   },
 
   async signOut() {

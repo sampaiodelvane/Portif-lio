@@ -7,7 +7,7 @@ import { PageHeading } from '@/components/PageHeading'
 import { PageSkeleton } from '@/components/PageSkeleton'
 import { FormField, inputClass } from '@/components/ui/FormField'
 import { useAuth } from '@/hooks/useAuth'
-import { BackendError, DEMO_CREDENTIALS } from '@/lib/backend-error'
+import { BackendError } from '@/lib/backend-error'
 import { type LoginFormValues, loginSchema } from '@/lib/contact-schema'
 import type { RedirectState } from '@/routes/ProtectedRoute'
 import { safeRedirectPath } from '@/routes/route-paths'
@@ -22,7 +22,6 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -38,17 +37,15 @@ export default function LoginPage() {
       await signIn(email, password)
       navigate(redirectTo, { replace: true })
     } catch (error) {
+      const kind = error instanceof BackendError ? error.kind : null
       setSubmitError(
-        error instanceof BackendError && error.kind === 'invalid-credentials'
+        kind === 'invalid-credentials'
           ? 'E-mail ou senha inválidos.'
-          : 'Não foi possível entrar agora. Tente novamente.',
+          : kind === 'not-configured'
+            ? 'A senha do painel ainda não foi definida.'
+            : 'Não foi possível entrar agora. Tente novamente.',
       )
     }
-  }
-
-  function fillDemo() {
-    setValue('email', DEMO_CREDENTIALS.email, { shouldValidate: true })
-    setValue('password', DEMO_CREDENTIALS.password, { shouldValidate: true })
   }
 
   return (
@@ -61,20 +58,9 @@ export default function LoginPage() {
         {mode === 'local' && (
           <div className="flex items-start gap-3 rounded-md border border-line bg-surface p-4 text-sm">
             <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted" />
-            <div className="flex flex-col gap-2">
-              <p>
-                <strong>Modo demonstração.</strong> Os dados ficam só neste navegador. Use{' '}
-                <code className="font-mono">{DEMO_CREDENTIALS.email}</code> /{' '}
-                <code className="font-mono">{DEMO_CREDENTIALS.password}</code>.
-              </p>
-              <button
-                type="button"
-                onClick={fillDemo}
-                className="self-start text-accent underline underline-offset-4"
-              >
-                Preencher credenciais de demonstração
-              </button>
-            </div>
+            <p>
+              <strong>Modo local.</strong> Os dados do painel ficam só neste navegador.
+            </p>
           </div>
         )}
 

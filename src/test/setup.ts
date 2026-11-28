@@ -7,6 +7,25 @@ import { afterEach, beforeEach, vi } from 'vitest'
 // continua falhando se o elemento nunca aparecer).
 configure({ asyncUtilTimeout: 4000 })
 
+// Testes não dependem da senha real do painel: usam TEST_ADMIN com um hash próprio (poucas
+// iterações, para ser rápido). Mesma derivação do script npm run admin:senha.
+vi.mock('@/content/admin-access', async () => {
+  const { pbkdf2Sync } = await import('node:crypto')
+  const { TEST_ADMIN } = await import('@/test/demo-backend')
+  const salt = Buffer.from('sal-dos-testes').toString('base64')
+  const iterations = 1000
+  const hash = pbkdf2Sync(
+    TEST_ADMIN.password,
+    Buffer.from(salt, 'base64'),
+    iterations,
+    32,
+    'sha256',
+  )
+  return {
+    ADMIN_ACCESS: { email: TEST_ADMIN.email, salt, iterations, hash: hash.toString('base64') },
+  }
+})
+
 // jsdom não implementa scrollTo (usado pelo <ScrollRestoration />).
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 
