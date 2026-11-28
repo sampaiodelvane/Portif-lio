@@ -231,7 +231,7 @@ export function QuoteForm() {
 
         <FormField
           label="Algo mais que eu deva saber?"
-          optional
+          optional="opcional, porém muito importante para descrever soluções não encontradas acima"
           error={errors.notes?.message}
           hint={`${notesLength}/${QUOTE_LIMITS.notes.max} caracteres`}
         >

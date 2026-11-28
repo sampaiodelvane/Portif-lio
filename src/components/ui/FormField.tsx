@@ -5,7 +5,8 @@ interface FormFieldProps {
   label: string
   error?: string
   hint?: ReactNode
-  optional?: boolean
+  /** true mostra "(opcional)"; um texto mostra "(texto)" no lugar. */
+  optional?: boolean | string
   /** Um único <input>/<textarea>/<select>; recebe id e atributos ARIA automaticamente. */
   children: ReactElement<Record<string, unknown>>
 }
@@ -24,7 +25,11 @@ export function FormField({ label, error, hint, optional = false, children }: Fo
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-medium">
         {label}
-        {optional && <span className="ml-1 font-normal text-muted">(opcional)</span>}
+        {optional && (
+          <span className="ml-1 font-normal text-muted">
+            ({typeof optional === 'string' ? optional : 'opcional'})
+          </span>
+        )}
       </label>
       {cloneElement(children, {
         id,
