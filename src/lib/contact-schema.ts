@@ -10,7 +10,7 @@ export const CONTACT_LIMITS = {
 const { name, subject, message } = CONTACT_LIMITS
 
 // z.trim() normaliza o valor antes das demais checagens (e o valor enviado já sai sem espaços).
-const requiredEmail = (emptyMessage: string) =>
+export const requiredEmail = (emptyMessage: string) =>
   z.string().check(z.trim(), z.minLength(1, emptyMessage), z.email('E-mail inválido'))
 
 export const contactSchema = z.object({
