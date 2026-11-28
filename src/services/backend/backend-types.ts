@@ -1,5 +1,6 @@
 import type { AuthUser } from '@/types/auth'
 import type { ContactInput, ContactMessage, FeaturedProject } from '@/types/contact'
+import type { QuoteInput, QuoteRequest } from '@/types/quote'
 
 /**
  * Operações públicas (visitante anônimo). Precisam ser leves: rodam na home e no contato.
@@ -8,6 +9,7 @@ import type { ContactInput, ContactMessage, FeaturedProject } from '@/types/cont
 export interface PublicBackend {
   createMessage: (input: ContactInput) => Promise<void>
   listFeatured: () => Promise<FeaturedProject[]>
+  createQuote: (input: QuoteInput) => Promise<void>
 }
 
 /** Operações do painel. Carregadas sob demanda (import dinâmico) só em /login e /admin. */
@@ -21,4 +23,7 @@ export interface AdminBackend {
   deleteMessage: (id: string) => Promise<void>
   /** Substitui a lista inteira (ordem do array = posição). */
   setFeatured: (slugs: string[]) => Promise<void>
+  /** Pedidos de orçamento, do mais recente ao mais antigo. */
+  listQuotes: () => Promise<QuoteRequest[]>
+  deleteQuote: (id: string) => Promise<void>
 }

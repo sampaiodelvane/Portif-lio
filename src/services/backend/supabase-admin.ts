@@ -4,6 +4,7 @@ import type { SupabaseConfig } from '@/lib/env'
 import type { AdminBackend } from '@/services/backend/backend-types'
 import type { AuthUser } from '@/types/auth'
 import type { ContactMessage } from '@/types/contact'
+import type { QuoteInput, QuoteRequest } from '@/types/quote'
 
 // Este módulo só é baixado em /login e /admin (import dinâmico em backend/index.ts).
 
@@ -15,6 +16,12 @@ interface MessageRow {
   message: string
   created_at: string
   read_at: string | null
+}
+
+interface QuoteRow {
+  id: string
+  payload: QuoteInput
+  created_at: string
 }
 
 const toUser = (user: User | null | undefined): AuthUser | null =>
@@ -94,6 +101,22 @@ export function createSupabaseAdminBackend({ url, anonKey }: SupabaseConfig): Ad
     async setFeatured(slugs) {
       // Função SQL: troca a lista numa única transação (ver supabase/migrations).
       const { error } = await supabase.rpc('set_featured_projects', { slugs })
+      fail(error)
+    },
+
+    async listQuotes() {
+      const { data, error } = await supabase
+        .from('quote_requests')
+        .select('id, payload, created_at')
+        .order('created_at', { ascending: false })
+      fail(error)
+      return ((data ?? []) as QuoteRow[]).map(
+        (row): QuoteRequest => ({ ...row.payload, id: row.id, createdAt: row.created_at }),
+      )
+    },
+
+    async deleteQuote(id) {
+      const { error } = await supabase.from('quote_requests').delete().eq('id', id)
       fail(error)
     },
   }

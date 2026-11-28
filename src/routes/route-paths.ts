@@ -4,6 +4,8 @@ export const ROUTE_PATHS = {
   projects: '/projetos',
   projectDetail: '/projetos/:slug',
   contact: '/contato',
+  quote: '/orcamento',
+  quoteRoadmap: '/orcamento/roteiro',
   login: '/login',
   admin: '/admin',
 } as const

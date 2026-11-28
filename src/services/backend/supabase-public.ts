@@ -44,5 +44,13 @@ export function createSupabasePublicBackend({ url, anonKey }: SupabaseConfig): P
         .parse(await response.json())
         .map((row) => ({ slug: row.project_slug, position: row.position }))
     },
+
+    async createQuote(input) {
+      await request('quote_requests', {
+        method: 'POST',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ payload: input }),
+      })
+    },
   }
 }
