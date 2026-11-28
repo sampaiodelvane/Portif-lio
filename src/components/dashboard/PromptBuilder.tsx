@@ -163,7 +163,7 @@ export function PromptBuilder({ quote }: { quote: QuoteInput }) {
           <button
             type="button"
             onClick={copyPrompt}
-            className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm text-paper hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm text-on-brand hover:opacity-90"
           >
             {copied ? (
               <Check aria-hidden="true" className="size-4" />

@@ -10,7 +10,7 @@ export function NotFoundContent() {
         O endereço pode ter mudado ou nunca ter existido. Confira a URL ou volte para o início.
       </p>
       <div className="flex flex-wrap gap-3 pt-2">
-        <Link to={ROUTE_PATHS.home} className="rounded-md bg-ink px-5 py-3 text-paper">
+        <Link to={ROUTE_PATHS.home} className="rounded-md bg-brand px-5 py-3 text-on-brand">
           Voltar ao início
         </Link>
         <Link to={ROUTE_PATHS.projects} className="rounded-md border border-line px-5 py-3">

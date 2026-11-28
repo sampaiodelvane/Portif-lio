@@ -99,12 +99,17 @@ O Biome valida nomes de arquivo (`useFilenamingConvention`) e default exports (`
 
 ## Identidade visual — obrigatório
 
-Estilo **editorial e sóbrio**. O site não pode parecer "template de IA".
-- Paleta: papel/grafite + tinta + **um único acento** terroso (tokens `paper`, `surface`, `ink`,
+Marca **DevSignOn** (logo em `public/logo-devsignon*.webp`, componente `BrandLogo`). Estilo
+**editorial e sóbrio**, fundo **gelo**. O site não pode parecer "template de IA".
+- Paleta: gelo/grafite + tinta + **azul do logo** como acento (tokens `paper`, `surface`, `ink`,
   `muted`, `line`, `accent`). Use os tokens, nunca cores hexadecimais soltas.
+- **Degradê:** só o suave azul → cinza do logo, pela utilidade `bg-brand` (botões principais e o
+  filete abaixo do cabeçalho), com texto `text-on-brand`. Nenhum outro degradê.
 - Tipografia: serifada nos títulos (`font-serif`), sans nos textos, mono para metadados.
-- **Proibido:** neon, glow/`box-shadow` colorido, gradientes roxo/azul/ciano, glassmorphism,
-  efeito "aurora", texto com gradiente, partículas, emojis decorativos.
+- **Proibido:** neon, glow/`box-shadow` colorido, gradientes roxo/ciano ou de alto contraste,
+  glassmorphism, efeito "aurora", texto com gradiente, partículas, emojis decorativos.
+- **Clientes:** projetos de cliente levam `confidential: true`, nome genérico e nenhum link
+  público (o endereço do sistema revela o cliente). O teste de `projects.test.ts` garante.
 - Movimento discreto e sempre respeitando `prefers-reduced-motion`.
 - Acessibilidade: contraste AA, foco visível, landmarks semânticos, `alt` em toda imagem.
 

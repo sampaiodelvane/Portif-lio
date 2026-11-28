@@ -4,7 +4,7 @@ import { ROUTE_PATHS } from '@/routes/route-paths'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-md border px-4 py-2 text-sm transition-colors ${
-    isActive ? 'border-ink bg-ink text-paper' : 'border-line hover:bg-surface'
+    isActive ? 'border-transparent bg-brand text-on-brand' : 'border-line hover:bg-surface'
   }`
 
 /** Abas da área restrita. */

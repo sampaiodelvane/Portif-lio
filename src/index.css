@@ -4,32 +4,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Identidade visual: editorial e sóbria.
- * Papel/grafite + tinta + UM acento terroso. Sem neon, glow ou gradientes.
+ * Identidade visual DevSignOn: editorial e sóbria, fundo gelo.
+ * Azul e cinza do logo; degradê só o suave azul → cinza (bg-brand). Sem neon nem glow.
  */
 @theme {
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
-  --color-paper: #f6f3ee;
-  --color-surface: #ffffff;
-  --color-ink: #1c1b19;
-  --color-muted: #6b665e;
-  --color-line: #dcd6cc;
-  --color-accent: #a4472a;
+  --color-paper: #eef3f7;
+  --color-surface: #f9fbfd;
+  --color-ink: #16202b;
+  --color-muted: #52606e;
+  --color-line: #d2dce5;
+  --color-accent: #1a5bb5;
   --color-accent-ink: #ffffff;
+  /* Degradê da marca: azul e cinza do logo. Texto branco tem contraste AA nas duas pontas. */
+  --color-brand-blue: #1b5cb8;
+  --color-brand-gray: #3f4b59;
+  --color-on-brand: #ffffff;
+}
+
+/* Botões principais e o filete do topo. Único degradê permitido (ver CLAUDE.md). */
+@utility bg-brand {
+  background-color: var(--color-brand-blue);
+  background-image: linear-gradient(115deg, var(--color-brand-blue), var(--color-brand-gray));
 }
 
 @layer base {
   .dark {
-    --color-paper: #171614;
-    --color-surface: #201f1c;
-    --color-ink: #ece8e1;
-    --color-muted: #a39d93;
-    --color-line: #34322d;
-    --color-accent: #d98a64;
-    --color-accent-ink: #171614;
+    --color-paper: #10151b;
+    --color-surface: #171e26;
+    --color-ink: #e4ebf2;
+    --color-muted: #9aa9b8;
+    --color-line: #29333f;
+    --color-accent: #7fb0f0;
+    --color-accent-ink: #10151b;
+    --color-brand-blue: #2a66c4;
+    --color-brand-gray: #46525f;
   }
 
   html {
