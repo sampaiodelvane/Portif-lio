@@ -26,7 +26,7 @@ describe('buildProjectPrompt', () => {
 
   it('parte do projeto do portfólio escolhido, com repositório e o que reaproveitar', () => {
     expect(prompt).toContain('# Novo projeto: Segura Já Alarmes — Sistema web')
-    expect(prompt).toContain('repositório `wmsistemascftv`')
+    expect(prompt).toContain('projeto privado de cliente: use a cópia local')
     expect(prompt).toContain('Reaproveitar: base de sistema web; atendente com ia por voz')
   })
 

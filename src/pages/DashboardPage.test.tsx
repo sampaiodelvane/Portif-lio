@@ -50,7 +50,7 @@ describe('DashboardPage — destaques', () => {
 
     // Opções vêm do catálogo (com os nomes de exibição), inclusive projetos privados.
     await user.click(await screen.findByRole('checkbox', { name: /TerraVis/ }))
-    await user.click(screen.getByRole('checkbox', { name: /G&B Higienizações/ }))
+    await user.click(screen.getByRole('checkbox', { name: /Empresa de Higienização/ }))
     await user.click(screen.getByRole('checkbox', { name: /Adega Bordô/ }))
     expect(screen.getByRole('checkbox', { name: /Novo TV Time/ })).toBeDisabled()
 
@@ -58,7 +58,7 @@ describe('DashboardPage — destaques', () => {
     expect(await screen.findByText('Destaques salvos')).toBeInTheDocument()
     expect(readStored<FeaturedProject[]>(DEMO_KEYS.featured)).toEqual([
       { slug: 'terravis', position: 0 },
-      { slug: 'gb-higienizacoes', position: 1 },
+      { slug: 'empresa-de-higienizacao', position: 1 },
       { slug: 'adega-bordo', position: 2 },
     ])
 
@@ -68,7 +68,7 @@ describe('DashboardPage — destaques', () => {
     const names = within(showcase)
       .getAllByRole('heading', { level: 3 })
       .map((h) => h.textContent)
-    expect(names).toEqual(['TerraVis', 'G&B Higienizações', 'Adega Bordô'])
+    expect(names).toEqual(['TerraVis', 'Empresa de Higienização', 'Adega Bordô'])
   })
 
   it('sem destaques salvos, a home mostra os três primeiros do catálogo', async () => {
@@ -80,7 +80,7 @@ describe('DashboardPage — destaques', () => {
     )
     expect(names).toEqual([
       'Gestão de Vendas e Serviços - Empresa de Monitoramento',
-      'G&B Higienizações',
+      'Empresa de Higienização',
       'Adega Bordô',
     ])
   })

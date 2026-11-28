@@ -97,8 +97,8 @@ describe('pickReferences', () => {
       suggestReferences({ kind: 'loja', features: ['carrinho', 'ia-voz'] }),
     )
 
-    // G&B cobre loja + carrinho; Adega Bordô repetiria isso; a IA por voz só existe na Gestão.
-    expect(picked).toEqual(['gb-higienizacoes', 'gestao-vendas-monitoramento'])
+    // Higienização cobre loja + carrinho; Adega Bordô repetiria isso; a IA por voz só existe na Gestão.
+    expect(picked).toEqual(['empresa-de-higienizacao', 'gestao-vendas-monitoramento'])
   })
 
   it('sem nenhuma sugestão, não escolhe nada', () => {

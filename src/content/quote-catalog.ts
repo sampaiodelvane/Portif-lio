@@ -137,7 +137,7 @@ export const PROJECT_KINDS: ProjectKind[] = [
     description: 'Uma página única para apresentar a empresa ou uma campanha e gerar contatos.',
     weeks: 1.5,
     assets: ['fotos', 'referencias', 'dominio'],
-    references: ['adega-bordo', 'gb-higienizacoes'],
+    references: ['adega-bordo', 'empresa-de-higienizacao'],
     directive:
       'Página única focada em conversão: proposta de valor no topo, benefícios, prova social e chamada para ação repetida.',
   },
@@ -147,7 +147,7 @@ export const PROJECT_KINDS: ProjectKind[] = [
     description: 'Várias páginas: início, sobre, serviços e contato.',
     weeks: 2.5,
     assets: ['fotos', 'referencias', 'dominio'],
-    references: ['gb-higienizacoes', 'terravis'],
+    references: ['empresa-de-higienizacao', 'terravis'],
     directive:
       'Site institucional com páginas Início, Sobre, Serviços e Contato, navegação clara e conteúdo fácil de atualizar.',
   },
@@ -157,7 +157,7 @@ export const PROJECT_KINDS: ProjectKind[] = [
     description: 'Catálogo de produtos, carrinho e fechamento do pedido.',
     weeks: 4,
     assets: ['produtos', 'fotos-produtos', 'dominio', 'dados-legais'],
-    references: ['adega-bordo', 'gb-higienizacoes'],
+    references: ['adega-bordo', 'empresa-de-higienizacao'],
     directive:
       'Loja virtual com catálogo, página de produto, carrinho e fechamento do pedido, pensada primeiro para o celular.',
   },
@@ -167,7 +167,7 @@ export const PROJECT_KINDS: ProjectKind[] = [
     description: 'Ferramenta interna com login, cadastros e painel de gestão.',
     weeks: 5,
     assets: ['usuarios', 'processo', 'planilhas', 'dados-legais'],
-    references: ['gestao-vendas-monitoramento', 'escala-rede-7'],
+    references: ['gestao-vendas-monitoramento', 'escala-postos-combustivel'],
     directive:
       'Sistema web com login, perfis de acesso e banco de dados com regras de segurança no próprio banco (RLS).',
   },
@@ -195,7 +195,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 1,
         assets: ['produtos', 'fotos-produtos'],
-        references: ['gb-higienizacoes', 'adega-bordo'],
+        references: ['empresa-de-higienizacao', 'adega-bordo'],
         directive: 'Catálogo com categorias, busca e filtros, alimentado por uma lista editável.',
       },
       {
@@ -205,7 +205,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 1,
         assets: ['produtos'],
-        references: ['adega-bordo', 'gb-higienizacoes'],
+        references: ['adega-bordo', 'empresa-de-higienizacao'],
         directive:
           'Carrinho com adicionar, remover e alterar quantidades, subtotal e total, salvo no navegador (persistente).',
       },
@@ -216,7 +216,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 0.5,
         stage: 1,
         assets: ['whatsapp'],
-        references: ['gb-higienizacoes'],
+        references: ['empresa-de-higienizacao'],
         directive:
           'Fechamento que monta o pedido estruturado e abre a conversa no WhatsApp da empresa.',
       },
@@ -248,7 +248,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1.5,
         stage: 2,
         assets: ['produtos'],
-        references: ['gestao-vendas-monitoramento', 'gb-higienizacoes'],
+        references: ['gestao-vendas-monitoramento', 'empresa-de-higienizacao'],
         directive:
           'Orçamento enviado por link, PDF ou WhatsApp, com aceite, renegociação ou recusa registrados.',
       },
@@ -287,7 +287,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 0.25,
         stage: 1,
         assets: ['whatsapp'],
-        references: ['gb-higienizacoes'],
+        references: ['empresa-de-higienizacao'],
         directive: 'Botão fixo de WhatsApp com mensagem inicial pré-preenchida.',
       },
       {
@@ -297,7 +297,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1.5,
         stage: 1,
         assets: ['agenda'],
-        references: ['gb-higienizacoes', 'gestao-vendas-monitoramento'],
+        references: ['empresa-de-higienizacao', 'gestao-vendas-monitoramento'],
         directive:
           'Agenda com horários livres calculados pelas regras do cliente e confirmação por e-mail ou WhatsApp.',
       },
@@ -319,7 +319,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 2,
         assets: [],
-        references: ['gb-higienizacoes'],
+        references: ['empresa-de-higienizacao'],
         directive: 'Pesquisa de satisfação pós-serviço e publicação só de depoimentos autorizados.',
       },
     ],
@@ -335,7 +335,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 1,
         assets: ['usuarios', 'dados-legais'],
-        references: ['fiap-connect', 'escala-rede-7'],
+        references: ['fiap-connect', 'escala-postos-combustivel'],
         directive:
           'Autenticação com e-mail e senha, perfis de acesso e regras de segurança no banco (RLS).',
       },
@@ -346,7 +346,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 2,
         stage: 1,
         assets: ['processo'],
-        references: ['gb-higienizacoes', 'gestao-vendas-monitoramento'],
+        references: ['empresa-de-higienizacao', 'gestao-vendas-monitoramento'],
         directive: 'Painel administrativo protegido para gerenciar conteúdo, pedidos e clientes.',
       },
       {
@@ -356,7 +356,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1.5,
         stage: 2,
         assets: ['planilhas'],
-        references: ['gb-higienizacoes'],
+        references: ['empresa-de-higienizacao'],
         directive: 'Controle de estoque com entradas, saídas e alerta de estoque mínimo.',
       },
       {
@@ -366,7 +366,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1.5,
         stage: 2,
         assets: ['planilhas'],
-        references: ['gestao-vendas-monitoramento', 'gb-higienizacoes'],
+        references: ['gestao-vendas-monitoramento', 'empresa-de-higienizacao'],
         directive: 'Lançamento de receitas e despesas e fluxo de caixa por período.',
       },
       {
@@ -386,7 +386,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 2,
         assets: ['planilhas'],
-        references: ['escala-rede-7'],
+        references: ['escala-postos-combustivel'],
         directive: 'Importação de planilhas XLSX com validação e relatório das linhas recusadas.',
       },
       {
@@ -396,7 +396,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 2,
         assets: [],
-        references: ['gestao-vendas-monitoramento', 'escala-rede-7'],
+        references: ['gestao-vendas-monitoramento', 'escala-postos-combustivel'],
         directive: 'Geração de PDF (orçamento, recibo ou relatório) com a identidade da marca.',
       },
     ],

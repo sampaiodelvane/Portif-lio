@@ -30,6 +30,14 @@ describe('catálogo de projetos', () => {
     }
   })
 
+  it('projeto de cliente é privado e não tem link público (o endereço revelaria o cliente)', () => {
+    for (const project of PORTFOLIO_PROJECTS.filter((p) => p.confidential)) {
+      expect(project.visibility, project.slug).toBe('private')
+      expect(project.liveUrl, project.slug).toBeUndefined()
+      expect(project.demoUrl, project.slug).toBeUndefined()
+    }
+  })
+
   it('busca por slug ignora maiúsculas', () => {
     expect(findProjectBySlug('TerraVis')?.title).toBe('TerraVis')
     expect(findProjectBySlug('nao-existe')).toBeUndefined()
