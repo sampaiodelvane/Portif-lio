@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   filterProjects,
-  githubUrlFor,
   listTechnologies,
   mergeWithGithub,
   pickShowcase,
@@ -15,7 +14,7 @@ function project(overrides: Partial<PortfolioProject>): PortfolioProject {
     slug: 'p',
     repoName: 'p',
     title: 'Projeto',
-    context: 'FIAP',
+    context: 'Exemplo de solução',
     summary: 'Resumo',
     description: 'Descrição',
     features: [],
@@ -69,16 +68,6 @@ describe('mergeWithGithub', () => {
     expect(merged[0]?.github?.stars).toBe(5)
     expect(merged[1]?.github).toBeNull() // privado nunca recebe dados da API
     expect(merged[2]?.github).toBeNull() // público sem resposta da API
-  })
-})
-
-describe('githubUrlFor', () => {
-  it('usa a URL da API, monta pelo usuário como fallback e omite privados', () => {
-    const [vinhos, gb, tv] = mergeWithGithub(catalog, [repo('Landing-Page')])
-    expect(vinhos && githubUrlFor(vinhos, 'eu')).toBe('https://github.com/u/Landing-Page')
-    expect(tv && githubUrlFor(tv, 'eu')).toBe('https://github.com/eu/tv')
-    expect(tv && githubUrlFor(tv, null)).toBeNull()
-    expect(gb && githubUrlFor(gb, 'eu')).toBeNull()
   })
 })
 

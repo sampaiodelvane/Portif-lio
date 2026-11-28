@@ -18,13 +18,6 @@ export function mergeWithGithub(
   }))
 }
 
-/** Link do código: só para públicos. Usa o da API; sem ela, monta a partir do usuário. */
-export function githubUrlFor(project: ShowcaseProject, username: string | null): string | null {
-  if (project.visibility === 'private') return null
-  if (project.github) return project.github.url
-  return username ? `https://github.com/${username}/${encodeURIComponent(project.repoName)}` : null
-}
-
 export interface ProjectFilters {
   query: string
   tech: string

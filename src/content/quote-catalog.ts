@@ -177,7 +177,7 @@ export const PROJECT_KINDS: ProjectKind[] = [
     description: 'Instalável no celular (PWA), com login e uso no dia a dia.',
     weeks: 5,
     assets: ['icone-app', 'usuarios', 'processo', 'dados-legais'],
-    references: ['fiap-connect', 'gestao-vendas-monitoramento', 'novo-tv-time'],
+    references: ['rede-social-academica', 'gestao-vendas-monitoramento', 'novo-tv-time'],
     directive:
       'Aplicativo instalável no celular (PWA), mobile-first, com login e o essencial funcionando mesmo com internet instável.',
   },
@@ -335,7 +335,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 1,
         assets: ['usuarios', 'dados-legais'],
-        references: ['fiap-connect', 'escala-postos-combustivel'],
+        references: ['rede-social-academica', 'escala-postos-combustivel'],
         directive:
           'Autenticação com e-mail e senha, perfis de acesso e regras de segurança no banco (RLS).',
       },
@@ -434,7 +434,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         weeks: 1,
         stage: 1,
         assets: ['icone-app'],
-        references: ['gestao-vendas-monitoramento', 'fiap-connect'],
+        references: ['gestao-vendas-monitoramento', 'rede-social-academica'],
         directive: 'PWA com manifesto, ícones e página de instalação guiada.',
       },
       {

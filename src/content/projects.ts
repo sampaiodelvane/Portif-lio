@@ -8,6 +8,7 @@ import type { PortfolioProject } from '@/types/portfolio'
  *   data e linguagens dos repositórios públicos).
  * - Repositórios privados não aparecem na API pública do GitHub: tudo vem daqui.
  * - `draft: true` = texto provisório, pendente de revisão do autor.
+ * - `academic: true` = exemplo de solução baseado em projeto acadêmico (contexto padronizado).
  * - `confidential: true` = projeto de cliente: nome genérico, sem links públicos e sem o nome
  *   real do cliente em nenhum texto (os endereços dos sistemas publicados o revelariam).
  */
@@ -75,20 +76,20 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     slug: 'adega-bordo',
     repoName: 'Landing-Page---Tema-Livre-CHP-Front-End-Design-',
     title: 'Adega Bordô',
-    context: 'FIAP · Front-End Design',
+    context: 'Exemplo de solução · baseado em projeto acadêmico',
+    academic: true,
     visibility: 'public',
     liveUrl: 'https://sampaiodelvane.github.io/Landing-Page---Tema-Livre-CHP-Front-End-Design-/',
     summary:
-      'Landing page de vendas de vinhos com carrinho completo, criada com Vibecoding e com o processo de IA documentado.',
+      'Landing page de vendas de vinhos com catálogo de rótulos, carrinho completo e finalização do pedido.',
     description:
-      'Atividade de Front-End Design: uma landing page de tema livre construída com apoio de ferramentas de IA (Vibecoding). Além da página, o projeto documenta o processo — prompts e suas versões, pesquisas, decisões de design, identidade visual e as correções pedidas à IA até a versão final.',
+      'Landing page de uma adega com identidade visual própria: apresenta a marca, organiza os rótulos num catálogo com safra e preço e leva o cliente do carrinho ao resumo do pedido. O projeto também registra as pesquisas e as decisões de design e de identidade visual até a versão final.',
     features: [
       'Catálogo de rótulos com safra e preço; notas de avaliação só quando há fonte confiável',
       'Carrinho com adicionar, remover e alterar quantidades, subtotais e total',
       'Carrinho salvo no navegador (localStorage)',
       'Finalização com resumo do pedido e número gerado',
       'Layout responsivo com identidade visual própria',
-      'Registro do encadeamento de prompts entre ChatGPT, Gemini e Claude',
     ],
     stack: ['HTML', 'CSS', 'JavaScript'],
   },
@@ -96,7 +97,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     slug: 'novo-tv-time',
     repoName: 'CHP4-WebDevelopment',
     title: 'Novo TV Time',
-    context: 'FIAP · Web Development',
+    context: 'Exemplo de solução · baseado em projeto acadêmico',
+    academic: true,
     visibility: 'public',
     summary:
       'Recriação do TV Time em React: acompanhe séries, temporadas e episódios com dados da API do TMDB.',
@@ -140,13 +142,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     slug: 'terravis',
     repoName: 'TerraVis',
     title: 'TerraVis',
-    context: 'FIAP · Global Solution (em grupo)',
+    context: 'Exemplo de solução · baseado em projeto acadêmico',
+    academic: true,
     visibility: 'public',
     liveUrl: 'https://sampaiodelvane.github.io/TerraVis/',
     summary:
       'Plataforma de inteligência orbital que leva dados de satélite a pequenos e médios produtores rurais.',
     description:
-      'Projeto da Global Solution da FIAP, desenvolvido em grupo: a página apresenta a TerraVis, plataforma que transforma dados espaciais abertos em decisões para o campo — monitoramento de lavouras, queimadas, enchentes e da melhor janela de plantio — e inclui a modelagem matemática dos indicadores.',
+      'Projeto desenvolvido em grupo: a página apresenta a TerraVis, plataforma que transforma dados espaciais abertos em decisões para o campo — monitoramento de lavouras, queimadas, enchentes e da melhor janela de plantio — e inclui a modelagem matemática dos indicadores.',
     features: [
       'Módulo NDVI: imagens do Sentinel-2 para detectar anomalias na vegetação',
       'Módulo Queimadas: focos de calor do NASA FIRMS próximos às propriedades',
@@ -158,18 +161,18 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     stack: ['HTML', 'CSS', 'Python'],
   },
   {
-    slug: 'fiap-connect',
-    repoName: 'fiapconnect',
-    title: 'FIAP Connect',
-    context: 'Rede social acadêmica',
+    slug: 'rede-social-academica',
+    repoName: 'privado-rede-social-academica',
+    title: 'Rede Social Acadêmica',
+    context: 'Exemplo de solução · baseado em projeto acadêmico',
+    academic: true,
     visibility: 'private',
-    liveUrl: 'https://fiapconnect.lovable.app/instalar',
     summary:
-      'Rede social exclusiva para alunos da FIAP, com grupos de estudo e lista de tarefas para os trabalhos em equipe.',
+      'Rede social exclusiva para os alunos de uma faculdade, com grupos de estudo e lista de tarefas para os trabalhos em equipe.',
     description:
-      'Rede social restrita a alunos da FIAP para organizar a vida acadêmica em grupo: os alunos criam grupos de estudo fechados e colaborativos e acompanham as tarefas de cada trabalho numa lista compartilhada. Usa contas e logins reais, com acesso limitado ao domínio @fiap.com.br.',
+      'Rede social restrita aos alunos de uma faculdade para organizar a vida acadêmica em grupo: os alunos criam grupos de estudo fechados e colaborativos e acompanham as tarefas de cada trabalho numa lista compartilhada. Usa contas e logins reais, com acesso limitado ao e-mail institucional.',
     features: [
-      'Acesso restrito a e-mails @fiap.com.br, com contas e login reais',
+      'Acesso restrito ao e-mail institucional dos alunos, com contas e login reais',
       'Criação de grupos de estudo fechados',
       'Grupos colaborativos entre os membros',
       'Lista de tarefas (to-do) dos trabalhos dentro de cada grupo',

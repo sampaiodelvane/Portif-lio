@@ -6,13 +6,13 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { StatusMessage } from '@/components/ui/StatusMessage'
 import { usePortfolioProjects } from '@/hooks/usePortfolioProjects'
 import { formatCompactNumber, formatDate } from '@/lib/format'
-import { githubUrlFor, toSafeExternalUrl } from '@/lib/showcase'
+import { toSafeExternalUrl } from '@/lib/showcase'
 import { ROUTE_PATHS } from '@/routes/route-paths'
 import type { ShowcaseProject } from '@/types/portfolio'
 
 export default function ProjectDetailPage() {
   const { slug = '' } = useParams()
-  const { projects, username, isGithubLoading } = usePortfolioProjects()
+  const { projects, isGithubLoading } = usePortfolioProjects()
   const project = projects.find((p) => p.slug === slug.toLowerCase())
 
   return (
@@ -26,11 +26,7 @@ export default function ProjectDetailPage() {
         Todos os projetos
       </Link>
       {project ? (
-        <ProjectDetails
-          project={project}
-          githubUrl={githubUrlFor(project, username)}
-          githubLoading={isGithubLoading}
-        />
+        <ProjectDetails project={project} githubLoading={isGithubLoading} />
       ) : (
         <StatusMessage icon={FileQuestion} title="Projeto não encontrado">
           Não há projeto com o endereço “{slug}” no portfólio. Ele pode ter sido renomeado.
@@ -42,16 +38,16 @@ export default function ProjectDetailPage() {
 
 interface ProjectDetailsProps {
   project: ShowcaseProject
-  githubUrl: string | null
   githubLoading: boolean
 }
 
-function ProjectDetails({ project, githubUrl, githubLoading }: ProjectDetailsProps) {
+function ProjectDetails({ project, githubLoading }: ProjectDetailsProps) {
   const liveUrl = toSafeExternalUrl(project.liveUrl ?? project.github?.homepage)
   const demoUrl = toSafeExternalUrl(project.demoUrl)
   const isPublic = project.visibility === 'public'
-  // O primeiro link disponível ganha destaque: demonstração > sistema publicado > código.
-  const primary = demoUrl ? 'demo' : liveUrl ? 'live' : 'github'
+  // O primeiro link disponível ganha destaque: demonstração > sistema publicado.
+  // Sem link para o código no GitHub: a vitrine mostra o resultado, não o repositório.
+  const primary = demoUrl ? 'demo' : 'live'
 
   return (
     <article className="grid gap-12 lg:grid-cols-[1fr_18rem]">
@@ -66,7 +62,7 @@ function ProjectDetails({ project, githubUrl, githubLoading }: ProjectDetailsPro
           <p className="max-w-prose text-lg text-muted">{project.description}</p>
         </header>
 
-        {(demoUrl || liveUrl || githubUrl) && (
+        {(demoUrl || liveUrl) && (
           <div className="flex flex-wrap gap-3">
             {demoUrl && (
               <ExternalButton href={demoUrl} primary={primary === 'demo'}>
@@ -76,11 +72,6 @@ function ProjectDetails({ project, githubUrl, githubLoading }: ProjectDetailsPro
             {liveUrl && (
               <ExternalButton href={liveUrl} primary={primary === 'live'}>
                 {demoUrl ? 'Acessar o sistema' : 'Ver online'}
-              </ExternalButton>
-            )}
-            {githubUrl && (
-              <ExternalButton href={githubUrl} primary={primary === 'github'}>
-                Ver código no GitHub
               </ExternalButton>
             )}
           </div>

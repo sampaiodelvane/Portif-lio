@@ -62,7 +62,7 @@ describe('ProjectsPage — vitrine curada', () => {
     renderRoute('/projetos')
 
     const vinhos = await cardFor('Adega Bordô')
-    expect(await within(vinhos).findByText('Código aberto no GitHub')).toBeInTheDocument()
+    expect(await within(vinhos).findByText('Código aberto')).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(TOTAL)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
@@ -93,7 +93,7 @@ describe('ProjectsPage — vitrine curada', () => {
 })
 
 describe('ProjectDetailPage', () => {
-  it('projeto público: funcionalidades, link do código, linguagens e estatísticas', async () => {
+  it('exemplo acadêmico público: marcado, sem link para o GitHub, com linguagens e estatísticas', async () => {
     vi.stubEnv('VITE_GITHUB_USERNAME', 'sampaiodelvane')
     mockFetch([
       { match: /\/languages$/, respond: () => jsonResponse({ JavaScript: 900, CSS: 100 }) },
@@ -114,10 +114,9 @@ describe('ProjectDetailPage', () => {
     expect(document.title).toBe('Novo TV Time · Portfólio')
     const features = screen.getByRole('region', { name: 'Funcionalidades' })
     expect(within(features).getAllByRole('listitem').length).toBeGreaterThanOrEqual(3)
-    expect(screen.getByRole('link', { name: /ver código no github/i })).toHaveAttribute(
-      'href',
-      'https://github.com/sampaiodelvane/CHP4-WebDevelopment',
-    )
+    expect(screen.getByText('Exemplo de solução · baseado em projeto acadêmico')).toBeVisible()
+    const links = screen.getAllByRole('link').map((link) => link.getAttribute('href') ?? '')
+    expect(links.some((href) => href.includes('github.com'))).toBe(false)
     expect(await screen.findByText('90%')).toBeInTheDocument()
     expect(await screen.findByText('Último push')).toBeInTheDocument()
   })
@@ -142,7 +141,6 @@ describe('ProjectDetailPage', () => {
       'adega-bordo',
       'https://sampaiodelvane.github.io/Landing-Page---Tema-Livre-CHP-Front-End-Design-/',
     ],
-    ['fiap-connect', 'https://fiapconnect.lovable.app/instalar'],
   ])('mostra o link publicado de /projetos/%s', async (slug, liveUrl) => {
     renderRoute(`/projetos/${slug}`)
 
