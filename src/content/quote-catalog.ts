@@ -120,6 +120,16 @@ export const CLIENT_ASSETS: Record<string, ClientAsset> = {
     label: 'Ícone do aplicativo',
     detail: 'Versão quadrada do logotipo, com 512 × 512 px.',
   },
+  avaliacoes: {
+    id: 'avaliacoes',
+    label: 'Avaliações que você já recebeu',
+    detail: 'Avaliações do Google, redes sociais ou WhatsApp, com autorização de quem avaliou.',
+  },
+  dispositivo: {
+    id: 'dispositivo',
+    label: 'Requisitos do dispositivo',
+    detail: 'Onde será usado, o que deve detectar, autonomia de bateria e quem recebe o alerta.',
+  },
   'dados-legais': {
     id: 'dados-legais',
     label: 'Dados para a política de privacidade',
@@ -232,6 +242,18 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           'Pagamento por Pix e cartão via gateway, com confirmação automática por webhook e nenhum dado de cartão no nosso servidor.',
       },
       {
+        id: 'avaliacoes-reais',
+        label: 'Avaliações reais de clientes',
+        description:
+          'Para página de vendas ou landing page: guarda e exibe avaliações de quem comprou de verdade.',
+        weeks: 1,
+        stage: 1,
+        assets: ['avaliacoes'],
+        references: ['empresa-de-higienizacao', 'adega-bordo'],
+        directive:
+          'Avaliações reais com nota e comentário, pedidas por link só a clientes com compra ou serviço concluído, aprovadas no painel antes de publicar e exibidas com data; nunca avaliações inventadas.',
+      },
+      {
         id: 'frete',
         label: 'Cálculo de frete',
         description: 'Frete calculado pelo CEP do cliente.',
@@ -314,7 +336,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       },
       {
         id: 'depoimentos',
-        label: 'Avaliações e depoimentos',
+        label: 'Pesquisa de satisfação',
         description: 'Pesquisa de satisfação e depoimentos publicados com autorização.',
         weeks: 1,
         stage: 2,
@@ -398,6 +420,68 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         assets: [],
         references: ['gestao-vendas-monitoramento', 'escala-postos-combustivel'],
         directive: 'Geração de PDF (orçamento, recibo ou relatório) com a identidade da marca.',
+      },
+    ],
+  },
+  {
+    id: 'seguranca',
+    label: 'Segurança, alertas e dispositivos',
+    features: [
+      {
+        id: 'qr-code',
+        label: 'QR Code de identificação',
+        description: 'Etiqueta, crachá ou pulseira com QR Code que abre uma página pública segura.',
+        weeks: 1,
+        stage: 1,
+        assets: [],
+        references: ['elo-seguro'],
+        directive:
+          'QR Code com código aleatório e regenerável (nunca IDs ou dados pessoais) que abre uma página pública só com o que o dono autorizar.',
+      },
+      {
+        id: 'alertas',
+        label: 'Alertas em tempo real',
+        description: 'Avisos que chegam na hora, com linha do tempo e status até resolver.',
+        weeks: 1.5,
+        stage: 1,
+        assets: ['usuarios'],
+        references: ['elo-seguro', 'gestao-vendas-monitoramento'],
+        directive:
+          'Alertas com status (novo, visto, resolvido) sem retrocesso, linha do tempo e contador de não lidos atualizado sozinho.',
+      },
+      {
+        id: 'localizacao',
+        label: 'Localização no mapa',
+        description: 'Envio da localização com permissão e visualização no mapa.',
+        weeks: 1,
+        stage: 2,
+        assets: [],
+        references: ['elo-seguro'],
+        directive:
+          'Localização só com consentimento explícito do navegador e link para abrir no mapa; funciona também sem coordenadas.',
+      },
+      {
+        id: 'privacidade',
+        label: 'Privacidade por design (LGPD)',
+        description:
+          'Dados privados separados do que é público, consentimento e exclusão completa.',
+        weeks: 1,
+        stage: 1,
+        assets: ['dados-legais'],
+        references: ['elo-seguro'],
+        directive:
+          'Perfil público separado dos dados privados, nenhum dado coletado de visitantes anônimos, acesso a dado de terceiros responde 404 e exclusão apaga o histórico.',
+      },
+      {
+        id: 'dispositivo-iot',
+        label: 'Dispositivo com sensor (IoT)',
+        description: 'Pulseira, coleira ou sensor com botão de alerta ligado ao sistema.',
+        weeks: 3,
+        stage: 2,
+        assets: ['dispositivo'],
+        references: ['elo-seguro'],
+        directive:
+          'Protótipo com ESP32, sensor e botão de alerta que decide no próprio dispositivo e se integra à API do sistema.',
       },
     ],
   },

@@ -10,7 +10,7 @@ verificações automáticas em hooks de git e CI, e métricas medidas antes de c
 | **Demo**              | [delvane-portfolio.vercel.app](https://delvane-portfolio.vercel.app)                            |
 | **Repositório**       | [github.com/sampaiodelvane/Portif-lio](https://github.com/sampaiodelvane/Portif-lio)            |
 | **Lighthouse mobile** | Performance **97–100** · Acessibilidade **100** · SEO **100** ([detalhes](docs/performance.md)) |
-| **Testes**            | 114 testes (Vitest + Testing Library) · cobertura de 88% das instruções                         |
+| **Testes**            | 118 testes (Vitest + Testing Library) · cobertura de 88% das instruções                         |
 
 ---
 
@@ -70,7 +70,7 @@ Para dados compartilhados e segurança real, use o Supabase.
 
 ## 2. Funcionalidades
 
-- **Vitrine curada de projetos** — 7 projetos selecionados (públicos e privados) com nome de
+- **Vitrine curada de projetos** — 8 projetos selecionados (públicos e privados) com nome de
   exibição, contexto, descrição, funcionalidades e tecnologias escritos à mão em
   [`src/content/projects.ts`](src/content/projects.ts). Nos públicos, a API do GitHub
   complementa com data do último push, porcentagem de linguagens e link do código. Busca (sem
@@ -215,7 +215,7 @@ cota volta.
 
 ## 5. Qualidade: testes, lint e CI
 
-**114 testes**, cobertura de **88% das instruções / 89% das linhas**. Nenhum teste acessa a
+**118 testes**, cobertura de **88% das instruções / 89% das linhas**. Nenhum teste acessa a
 rede: o setup bloqueia `fetch` e zera as variáveis `VITE_*`; cada teste declara o que precisa
 com `mockFetch()` e `vi.stubEnv()`.
 
@@ -343,7 +343,7 @@ Antes da ativação, as mensagens ficam só no painel.
 ### Checklist de entrega
 
 - [x] `VITE_GITHUB_USERNAME=sampaiodelvane` no `.env.local` e na Vercel (Production e Preview)
-- [x] Descrição e funcionalidades dos 7 projetos da vitrine (`src/content/projects.ts`)
+- [x] Descrição e funcionalidades dos 8 projetos da vitrine (`src/content/projects.ts`)
 - [x] Deploy na Vercel e links preenchidos no topo deste README
 - [x] Web Analytics e Speed Insights ativos no painel da Vercel
 - [x] Repositório no GitHub com o CI verde

@@ -73,6 +73,30 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'CSS Modules'],
   },
   {
+    slug: 'elo-seguro',
+    repoName: 'privado-elo-seguro',
+    title: 'Elo Seguro',
+    context: 'Projeto real para cliente',
+    visibility: 'private',
+    confidential: true,
+    summary:
+      'Rede de proteção com QR Code e pulseira para evitar o desaparecimento de crianças, idosos com Alzheimer, pessoas com deficiência e pets.',
+    description:
+      'Plataforma que conecta a família a quem encontra uma pessoa vulnerável perdida. A família cadastra quem ela cuida e recebe um QR Code para pulseira, crachá, mochila ou coleira; quem encontra escaneia com a câmera do celular, vê apenas como ajudar e avisa a família com um toque, com a localização se permitir. A família acompanha o alerta no painel até resolver. Uma pulseira com sensor e botão de pânico dispara o alerta no próprio local, e todo o fluxo segue a LGPD desde o desenho.',
+    features: [
+      'QR Code com código aleatório e regenerável para pulseira, crachá, mochila ou coleira',
+      'Página pública do QR Code sem cadastro nem aplicativo: mostra só o nome de tratamento e as instruções de cuidado',
+      'Aviso à família com um toque, com localização enviada apenas com consentimento',
+      'Painel da família com cadastro de dependentes, dados privados separados do perfil público e foto opcional',
+      'Alertas em tempo real com linha do tempo, mapa e status (novo, visto e resolvido)',
+      'Contato de apoio certo para cada caso: 190 e 192 para pessoas, 156 da Prefeitura para pets',
+      'Pulseira com ESP32, sensor de distância, botão de pânico e display, que decide o alerta no próprio dispositivo',
+      'LGPD por design: nenhum dado de quem encontra é coletado e excluir um cadastro apaga todo o histórico',
+      'Versão de terminal em Python para operar sem navegador',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'ESP32'],
+  },
+  {
     slug: 'adega-bordo',
     repoName: 'Landing-Page---Tema-Livre-CHP-Front-End-Design-',
     title: 'Adega Bordô',
