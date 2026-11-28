@@ -38,7 +38,7 @@ describe('ProjectsPage — vitrine curada', () => {
           jsonResponse([
             makeRepoDto({ name: 'CHP4-WebDevelopment', stargazers_count: 12 }),
             // Mesmo que a API devolvesse um repo com nome de um privado, ele não é usado.
-            makeRepoDto({ name: 'gb-higienizacoes', stargazers_count: 999 }),
+            makeRepoDto({ name: 'privado-higienizacao', stargazers_count: 999 }),
           ]),
       },
     ])
@@ -46,7 +46,7 @@ describe('ProjectsPage — vitrine curada', () => {
 
     const tvTime = await cardFor('Novo TV Time')
     expect(await within(tvTime).findByText('12')).toBeInTheDocument()
-    const gb = await cardFor('G&B Higienizações')
+    const gb = await cardFor('Empresa de Higienização')
     expect(within(gb).getByText('Código privado')).toBeInTheDocument()
     expect(within(gb).queryByText('999')).not.toBeInTheDocument()
   })
@@ -82,7 +82,7 @@ describe('ProjectsPage — vitrine curada', () => {
     const user = userEvent.setup()
     renderRoute('/projetos?tech=Supabase')
 
-    expect(await screen.findByRole('link', { name: 'G&B Higienizações' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Empresa de Higienização' })).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(1)
 
     await user.type(screen.getByRole('searchbox', { name: 'Buscar projetos' }), 'zzz')
@@ -125,10 +125,10 @@ describe('ProjectDetailPage', () => {
   it('projeto privado: sem link de código e sem consultar a API de linguagens', async () => {
     vi.stubEnv('VITE_GITHUB_USERNAME', 'sampaiodelvane')
     const fetchMock = mockFetch([{ match: REPOS_URL, respond: () => jsonResponse([]) }])
-    renderRoute('/projetos/gb-higienizacoes')
+    renderRoute('/projetos/empresa-de-higienizacao')
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'G&B Higienizações' }),
+      await screen.findByRole('heading', { level: 1, name: 'Empresa de Higienização' }),
     ).toBeVisible()
     expect(screen.getByText(/Código-fonte privado/)).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /github/i })).not.toBeInTheDocument()
@@ -142,8 +142,6 @@ describe('ProjectDetailPage', () => {
       'adega-bordo',
       'https://sampaiodelvane.github.io/Landing-Page---Tema-Livre-CHP-Front-End-Design-/',
     ],
-    ['gb-higienizacoes', 'https://gb-higienizacoes.vercel.app/'],
-    ['escala-rede-7', 'https://escalasrede7.lovable.app/login'],
     ['fiap-connect', 'https://fiapconnect.lovable.app/instalar'],
   ])('mostra o link publicado de /projetos/%s', async (slug, liveUrl) => {
     renderRoute(`/projetos/${slug}`)
@@ -154,34 +152,29 @@ describe('ProjectDetailPage', () => {
     )
   })
 
-  it('nome de exibição diferente do repositório: Escala Rede 7 em /projetos/escala-rede-7', async () => {
-    renderRoute('/projetos/escala-rede-7')
+  it('nome de exibição genérico: Escala de Postos de Combustível', async () => {
+    renderRoute('/projetos/escala-postos-combustivel')
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Escala Rede 7' })).toBeVisible()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Escala de Postos de Combustível' }),
+    ).toBeVisible()
     const features = screen.getByRole('region', { name: 'Funcionalidades' })
     expect(within(features).getByText(/Senior 00800/)).toBeInTheDocument()
     expect(screen.getByText(/Código-fonte privado/)).toBeInTheDocument()
   })
 
-  it('com demonstração e sistema publicado, a demonstração vem primeiro', async () => {
-    renderRoute('/projetos/gestao-vendas-monitoramento')
+  it.each(['gestao-vendas-monitoramento', 'empresa-de-higienizacao', 'escala-postos-combustivel'])(
+    'projeto de cliente (%s) não tem link externo que revele o cliente',
+    async (slug) => {
+      renderRoute(`/projetos/${slug}`)
 
-    expect(
-      await screen.findByRole('heading', {
-        level: 1,
-        name: 'Gestão de Vendas e Serviços - Empresa de Monitoramento',
-      }),
-    ).toBeVisible()
-    const external = screen
-      .getAllByRole('link')
-      .filter((link) => link.getAttribute('target') === '_blank')
-    expect(external.map((link) => link.getAttribute('href'))).toEqual([
-      'https://sampaiodelvane.github.io/wmsistemas-cftv-demo/',
-      'https://wmsistemascftv.lovable.app/',
-    ])
-    expect(external[0]).toHaveTextContent('Ver demonstração')
-    expect(external[1]).toHaveTextContent('Acessar o sistema')
-  })
+      expect(await screen.findByText(/Código-fonte privado/)).toBeInTheDocument()
+      const external = screen
+        .getAllByRole('link')
+        .filter((link) => link.getAttribute('target') === '_blank')
+      expect(external).toEqual([])
+    },
+  )
 
   it('slug inexistente mostra "projeto não encontrado"', async () => {
     renderRoute('/projetos/fantasma')

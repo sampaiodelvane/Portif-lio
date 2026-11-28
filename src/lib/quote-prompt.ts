@@ -46,8 +46,11 @@ export function buildProjectPrompt(quote: QuoteInput, options: PromptOptions): s
   } else {
     for (const project of references) {
       const reasons = suggestions.find((s) => s.project.slug === project.slug)?.reasons ?? []
+      const origin = project.confidential
+        ? 'projeto privado de cliente: use a cópia local e peça o caminho se não encontrar'
+        : `repositório \`${project.repoName}\``
       lines.push(
-        `- **${project.title}** (repositório \`${project.repoName}\`, stack: ${project.stack.join(', ')}): ${project.summary}`,
+        `- **${project.title}** (${origin}; stack: ${project.stack.join(', ')}): ${project.summary}`,
       )
       if (reasons.length > 0) lines.push(`  - Reaproveitar: ${reasons.join('; ')}.`)
     }

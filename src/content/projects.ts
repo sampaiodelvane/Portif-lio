@@ -8,16 +8,17 @@ import type { PortfolioProject } from '@/types/portfolio'
  *   data e linguagens dos repositórios públicos).
  * - Repositórios privados não aparecem na API pública do GitHub: tudo vem daqui.
  * - `draft: true` = texto provisório, pendente de revisão do autor.
+ * - `confidential: true` = projeto de cliente: nome genérico, sem links públicos e sem o nome
+ *   real do cliente em nenhum texto (os endereços dos sistemas publicados o revelariam).
  */
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: 'gestao-vendas-monitoramento',
-    repoName: 'wmsistemascftv',
+    repoName: 'privado-gestao-monitoramento',
     title: 'Gestão de Vendas e Serviços - Empresa de Monitoramento',
     context: 'Projeto real para cliente',
     visibility: 'private',
-    liveUrl: 'https://wmsistemascftv.lovable.app',
-    demoUrl: 'https://sampaiodelvane.github.io/wmsistemas-cftv-demo/',
+    confidential: true,
     summary:
       'Gestão de clientes, orçamentos, serviços e finanças para uma empresa de segurança eletrônica, com orçamento montado por voz com IA.',
     description:
@@ -48,12 +49,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
   },
   {
-    slug: 'gb-higienizacoes',
-    repoName: 'gb-higienizacoes',
-    title: 'G&B Higienizações',
+    slug: 'empresa-de-higienizacao',
+    repoName: 'privado-higienizacao',
+    title: 'Empresa de Higienização',
     context: 'Projeto real para cliente',
     visibility: 'private',
-    liveUrl: 'https://gb-higienizacoes.vercel.app/',
+    confidential: true,
     summary:
       'Landing page, catálogo de orçamentos com envio para o WhatsApp e painel administrativo para uma empresa de higienização.',
     description:
@@ -112,16 +113,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     stack: ['React', 'JavaScript', 'Vite', 'TMDB API'],
   },
   {
-    slug: 'escala-rede-7',
-    repoName: 'escalasrede7',
-    title: 'Escala Rede 7',
-    context: 'Sistema corporativo',
+    slug: 'escala-postos-combustivel',
+    repoName: 'privado-escala-postos',
+    title: 'Escala de Postos de Combustível',
+    context: 'Sistema corporativo para cliente',
     visibility: 'private',
-    liveUrl: 'https://escalasrede7.lovable.app/login',
+    confidential: true,
     summary:
-      'Sistema para montar, validar, fechar e exportar as escalas de trabalho dos postos da Rede 7, com regras trabalhistas automáticas.',
+      'Sistema para montar, validar, fechar e exportar as escalas de trabalho de uma rede de postos de combustível, com regras trabalhistas automáticas.',
     description:
-      'Sistema corporativo de gestão de escalas operacionais dos postos da Rede 7. Gerentes montam a grade mensal de cada posto, o sistema valida as regras trabalhistas em tempo real e a administração fecha o período e exporta a escala para a folha de pagamento. O acesso é restrito a e-mails corporativos, com permissões por perfil.',
+      'Sistema corporativo de gestão de escalas operacionais de uma rede de postos de combustível. Gerentes montam a grade mensal de cada posto, o sistema valida as regras trabalhistas em tempo real e a administração fecha o período e exporta a escala para a folha de pagamento. O acesso é restrito a e-mails corporativos, com permissões por perfil.',
     features: [
       'Grade mensal de escala por posto e competência, com período configurável',
       'Validações trabalhistas automáticas: interjornada, folga semanal, domingo no período e dias consecutivos',
@@ -131,7 +132,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Importação de postos e colaboradores por planilha XLSX',
       'Exportação em TXT no layout Senior 00800 (Troca de Horário)',
       'Impressão otimizada, com separação por turno',
-      'Perfis de acesso (super admin, admin e gerente) com segurança no banco (RLS), restrito ao domínio @rede7.com.br',
+      'Perfis de acesso (super admin, admin e gerente) com segurança no banco (RLS), restrito ao domínio corporativo do cliente',
     ],
     stack: ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS', 'shadcn/ui', 'PostgreSQL'],
   },

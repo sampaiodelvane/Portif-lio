@@ -51,7 +51,7 @@ describe('AdminQuotesPage', () => {
 
     expect(screen.getByRole('heading', { level: 2, name: 'Segura Já Alarmes' })).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: /Gestão de Vendas e Serviços/ })).toBeChecked()
-    expect(promptText()).toContain('repositório `wmsistemascftv`')
+    expect(promptText()).toContain('projeto privado de cliente: use a cópia local')
     expect(promptText()).not.toContain('carlos@seguraja.com')
   })
 

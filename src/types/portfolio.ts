@@ -24,6 +24,8 @@ export interface PortfolioProject {
   demoUrl?: string
   /** Texto provisório, ainda não revisado pelo autor. */
   draft?: boolean
+  /** Projeto de cliente: nome genérico, sem links públicos (o endereço revelaria o cliente). */
+  confidential?: boolean
 }
 
 /** Projeto do catálogo + dados do GitHub quando o repositório é público e a API respondeu. */

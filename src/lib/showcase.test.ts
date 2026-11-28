@@ -54,7 +54,7 @@ const catalog = [
   project({
     slug: 'gb',
     repoName: 'gb',
-    title: 'G&B',
+    title: 'Higienização',
     visibility: 'private',
     features: ['Orçamento pelo WhatsApp'],
     stack: ['React', 'TypeScript'],
