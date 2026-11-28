@@ -1,8 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { DEMO_CREDENTIALS } from '@/lib/backend-error'
-import { DEMO_KEYS, seedDemoSession } from '@/test/demo-backend'
+import { DEMO_KEYS, seedDemoSession, TEST_ADMIN } from '@/test/demo-backend'
 import { renderRoute } from '@/test/render-route'
 
 const dashboardHeading = () => screen.findByRole('heading', { level: 1, name: 'Administração' })
@@ -38,8 +37,8 @@ describe('ProtectedRoute — guarda do painel', () => {
     const { router } = renderRoute('/admin?aba=mensagens')
     await loginHeading()
 
-    await user.type(screen.getByLabelText('E-mail'), DEMO_CREDENTIALS.email)
-    await user.type(screen.getByLabelText('Senha'), DEMO_CREDENTIALS.password)
+    await user.type(screen.getByLabelText('E-mail'), TEST_ADMIN.email)
+    await user.type(screen.getByLabelText('Senha'), TEST_ADMIN.password)
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 
     expect(await dashboardHeading()).toBeInTheDocument()
@@ -53,7 +52,7 @@ describe('ProtectedRoute — guarda do painel', () => {
     const { router } = renderRoute('/admin')
     await loginHeading()
 
-    await user.type(screen.getByLabelText('E-mail'), DEMO_CREDENTIALS.email)
+    await user.type(screen.getByLabelText('E-mail'), TEST_ADMIN.email)
     await user.type(screen.getByLabelText('Senha'), 'senha-errada')
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 

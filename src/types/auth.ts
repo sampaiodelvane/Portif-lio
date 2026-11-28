@@ -15,3 +15,13 @@ export interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
 }
+
+/** Acesso ao painel no modo local: só o hash PBKDF2-SHA256 da senha, nunca a senha. */
+export interface AdminAccess {
+  email: string
+  /** Sal aleatório em Base64. */
+  salt: string
+  iterations: number
+  /** Hash em Base64 (32 bytes). */
+  hash: string
+}

@@ -8,6 +8,9 @@ export const DEMO_KEYS = {
   quotes: 'portfolio-demo:quotes',
 }
 
+/** Login do painel nos testes (o hash fica no mock de src/test/setup.ts). */
+export const TEST_ADMIN = { email: 'admin@teste.local', password: 'senha-de-teste-123' } as const
+
 export function seedDemoSession({ expired = false } = {}) {
   localStorage.setItem(
     DEMO_KEYS.session,
