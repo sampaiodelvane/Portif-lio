@@ -1,4 +1,5 @@
 import { LogOut } from 'lucide-react'
+import { AdminNav } from '@/components/dashboard/AdminNav'
 import { FeaturedPanel } from '@/components/dashboard/FeaturedPanel'
 import { MessagesPanel } from '@/components/dashboard/MessagesPanel'
 import { PageHeading } from '@/components/PageHeading'
@@ -27,6 +28,7 @@ export default function DashboardPage() {
           Sair
         </button>
       </div>
+      <AdminNav />
 
       <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <section aria-labelledby="mensagens" className="flex flex-col gap-4">

@@ -1,6 +1,11 @@
 import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { afterEach, beforeEach, vi } from 'vitest'
+
+// findBy*/waitFor esperam 1 s por padrão: com cobertura ligada ou a máquina ocupada, páginas
+// lazy passavam disso e o teste falhava sem bug nenhum. 4 s não esconde erro real (o teste
+// continua falhando se o elemento nunca aparecer).
+configure({ asyncUtilTimeout: 4000 })
 
 // jsdom não implementa scrollTo (usado pelo <ScrollRestoration />).
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo

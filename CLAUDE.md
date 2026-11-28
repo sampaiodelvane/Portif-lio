@@ -8,7 +8,7 @@ código, então mudanças de regra passam por commit e revisão como qualquer ou
 
 Portfólio pessoal (CP3 — Stack e Harness Engineering, FIAP). SPA em **Vite + React 19 +
 TypeScript**, deploy na **Vercel**. Lista repositórios públicos do GitHub, tem formulário de
-contato e um painel administrativo protegido.
+contato, página de orçamento com roteiro e um painel administrativo protegido.
 
 ## Stack (não trocar sem registrar o trade-off no README)
 
@@ -80,6 +80,10 @@ O Biome valida nomes de arquivo (`useFilenamingConvention`) e default exports (`
   projeto: adicionar ao catálogo com `slug` kebab-case único, `title`, `context`, `summary`
   (≤ 160 caracteres), `description`, ≥ 3 `features` e `stack`. Texto não revisado pelo autor
   leva `draft: true`. O teste `content/projects.test.ts` valida essas regras.
+- **Orçamento:** opções, prazos, materiais e diretrizes ficam em `src/content/quote-catalog.ts`
+  (sem preços). Toda opção aponta só para materiais de `CLIENT_ASSETS` e projetos de
+  `projects.ts` — o teste `quote-catalog.test.ts` garante. O prompt de `lib/quote-prompt.ts`
+  nunca leva nome, e-mail ou telefone do cliente.
 - **Dados remotos:** componente nunca chama `fetch`. Fluxo: `services/*` (fetch + validação Zod +
   mapeamento para tipos de domínio) → `hooks/use*` (TanStack Query, chaves em
   `hooks/github-query-keys.ts`) → componentes. Erros da API são `GithubApiError` com `kind`;

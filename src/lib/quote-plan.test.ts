@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildRoadmap, formatWeeks, suggestReferences } from '@/lib/quote-plan'
+import { buildRoadmap, formatWeeks, pickReferences, suggestReferences } from '@/lib/quote-plan'
 
 const assetIds = (features: string[], kind: 'landing' | 'loja' = 'loja') =>
   buildRoadmap({ kind, features, deadline: 'normal' }).assets.map((asset) => asset.id)
@@ -88,6 +88,21 @@ describe('suggestReferences', () => {
       (s) => s.project.slug,
     )
     expect(slugs).not.toContain('terravis')
+  })
+})
+
+describe('pickReferences', () => {
+  it('pega o melhor projeto e só acrescenta quem cobre algo novo', () => {
+    const picked = pickReferences(
+      suggestReferences({ kind: 'loja', features: ['carrinho', 'ia-voz'] }),
+    )
+
+    // G&B cobre loja + carrinho; Adega Bordô repetiria isso; a IA por voz só existe na Gestão.
+    expect(picked).toEqual(['gb-higienizacoes', 'gestao-vendas-monitoramento'])
+  })
+
+  it('sem nenhuma sugestão, não escolhe nada', () => {
+    expect(pickReferences([])).toEqual([])
   })
 })
 

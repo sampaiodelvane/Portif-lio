@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { featuredKey } from '@/hooks/useFeaturedProjects'
 import { loadAdminBackend } from '@/services/backend'
 import type { ContactMessage } from '@/types/contact'
+import type { QuoteRequest } from '@/types/quote'
 
 const messagesKey = ['admin', 'messages'] as const
 
@@ -61,5 +62,36 @@ export function useSaveFeatured() {
   return useMutation({
     mutationFn: async (slugs: string[]) => (await loadAdminBackend()).setFeatured(slugs),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: featuredKey }),
+  })
+}
+
+const quotesKey = ['admin', 'quotes'] as const
+
+export function useAdminQuotes() {
+  return useQuery({
+    queryKey: quotesKey,
+    queryFn: async () => (await loadAdminBackend()).listQuotes(),
+    staleTime: 30_000,
+  })
+}
+
+export function useDeleteQuote() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => (await loadAdminBackend()).deleteQuote(id),
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: quotesKey })
+      const previous = queryClient.getQueryData<QuoteRequest[]>(quotesKey)
+      if (previous)
+        queryClient.setQueryData(
+          quotesKey,
+          previous.filter((q) => q.id !== id),
+        )
+      return { previous }
+    },
+    onError: (_error, _id, context) => {
+      if (context?.previous) queryClient.setQueryData(quotesKey, context.previous)
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: quotesKey }),
   })
 }

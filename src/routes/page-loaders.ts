@@ -9,6 +9,7 @@ export const pageLoaders = {
   quoteRoadmap: () => import('@/pages/QuoteRoadmapPage'),
   login: () => import('@/pages/LoginPage'),
   dashboard: () => import('@/pages/DashboardPage'),
+  adminQuotes: () => import('@/pages/AdminQuotesPage'),
   notFound: () => import('@/pages/NotFoundPage'),
 } as const
 
