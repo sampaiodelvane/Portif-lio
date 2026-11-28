@@ -8,6 +8,7 @@ export const ROUTE_PATHS = {
   quoteRoadmap: '/orcamento/roteiro',
   login: '/login',
   admin: '/admin',
+  adminQuotes: '/admin/orcamentos',
 } as const
 
 /** URL canônica de um projeto: /projetos/:slug (slug do catálogo, não o nome do repositório) */

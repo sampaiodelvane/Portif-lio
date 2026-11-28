@@ -17,6 +17,7 @@ const QuotePage = lazy(pageLoaders.quote)
 const QuoteRoadmapPage = lazy(pageLoaders.quoteRoadmap)
 const LoginPage = lazy(pageLoaders.login)
 const DashboardPage = lazy(pageLoaders.dashboard)
+const AdminQuotesPage = lazy(pageLoaders.adminQuotes)
 const NotFoundPage = lazy(pageLoaders.notFound)
 // Auth (e o supabase-js, quando configurado) só carrega na área restrita.
 const AuthBoundary = lazy(() =>
@@ -49,7 +50,10 @@ export const appRoutes: RouteObject[] = [
               { path: ROUTE_PATHS.login, element: <LoginPage /> },
               {
                 element: <ProtectedRoute />,
-                children: [{ path: ROUTE_PATHS.admin, element: <DashboardPage /> }],
+                children: [
+                  { path: ROUTE_PATHS.admin, element: <DashboardPage /> },
+                  { path: ROUTE_PATHS.adminQuotes, element: <AdminQuotesPage /> },
+                ],
               },
             ],
           },

@@ -215,3 +215,20 @@ export function suggestReferences(
     .filter((suggestion) => suggestion.score > 0)
     .sort((a, b) => b.score - a.score)
 }
+
+/**
+ * Pré-seleção do painel: o melhor projeto e, depois, só os que cobrem algo que os anteriores
+ * ainda não cobrem (ex.: a IA por voz que só existe em um projeto). Evita bases repetidas.
+ */
+export function pickReferences(suggestions: ReferenceSuggestion[]): string[] {
+  const covered = new Set<string>()
+  const picked: string[] = []
+  for (const suggestion of suggestions) {
+    const adds = suggestion.reasons.filter((reason) => !covered.has(reason))
+    if (picked.length === 0 || adds.length > 0) {
+      picked.push(suggestion.project.slug)
+      for (const reason of suggestion.reasons) covered.add(reason)
+    }
+  }
+  return picked
+}
