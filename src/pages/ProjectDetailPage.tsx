@@ -184,7 +184,7 @@ function ExternalButton({
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center gap-2 rounded-md px-5 py-3 ${
-        primary ? 'bg-ink text-paper hover:opacity-90' : 'border border-line hover:bg-surface'
+        primary ? 'bg-brand text-on-brand hover:opacity-90' : 'border border-line hover:bg-surface'
       }`}
     >
       {children}

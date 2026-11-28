@@ -37,7 +37,7 @@ export function RouteErrorPage() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-paper"
+          className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-on-brand"
         >
           <RotateCw aria-hidden="true" className="size-4" />
           Recarregar

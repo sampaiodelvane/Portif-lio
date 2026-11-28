@@ -118,7 +118,7 @@ export function ContactForm() {
           type="submit"
           disabled={busy}
           aria-busy={busy}
-          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-paper transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-on-brand transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy ? (
             <LoaderCircle

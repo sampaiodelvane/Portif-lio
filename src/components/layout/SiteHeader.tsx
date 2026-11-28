@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router'
+import { BrandLogo } from '@/components/layout/BrandLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { type PageKey, preloadOnIntent } from '@/routes/page-loaders'
 import { ROUTE_PATHS } from '@/routes/route-paths'
@@ -19,10 +20,11 @@ const NAV_ITEMS: {
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-line print:hidden">
+    <header className="print:hidden">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-4 sm:gap-4">
-        <Link to={ROUTE_PATHS.home} className="font-serif text-xl tracking-tight">
-          Portfólio
+        <Link to={ROUTE_PATHS.home} className="shrink-0 rounded-md">
+          <BrandLogo variant="light" className="dark:hidden" />
+          <BrandLogo variant="dark" className="hidden dark:block" />
         </Link>
         <div className="flex items-center gap-1 sm:gap-4">
           <nav aria-label="Principal">
@@ -50,6 +52,7 @@ export function SiteHeader() {
           <ThemeToggle />
         </div>
       </div>
+      <div aria-hidden="true" className="h-0.5 bg-brand opacity-70" />
     </header>
   )
 }

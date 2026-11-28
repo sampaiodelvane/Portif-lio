@@ -107,7 +107,7 @@ export default function LoginPage() {
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-5 py-3 text-paper disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-on-brand disabled:opacity-60"
           >
             {isSubmitting ? (
               <LoaderCircle

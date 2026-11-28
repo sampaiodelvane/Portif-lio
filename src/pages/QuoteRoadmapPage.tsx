@@ -19,7 +19,7 @@ export default function QuoteRoadmapPage() {
         </PageHeading>
         <Link
           to={ROUTE_PATHS.quote}
-          className="inline-flex rounded-md bg-ink px-5 py-3 text-paper hover:opacity-90"
+          className="inline-flex rounded-md bg-brand px-5 py-3 text-on-brand hover:opacity-90"
         >
           Montar orçamento
         </Link>
@@ -40,7 +40,7 @@ export default function QuoteRoadmapPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-paper transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-on-brand transition-opacity hover:opacity-90"
         >
           <Printer aria-hidden="true" className="size-4" />
           Imprimir ou salvar em PDF

@@ -100,7 +100,7 @@ function FeaturedEditor({ initial, save }: FeaturedEditorProps) {
           type="button"
           disabled={!isDirty || save.isPending}
           onClick={() => save.mutate(selected)}
-          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-paper disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-on-brand disabled:opacity-50"
         >
           {save.isPending && (
             <LoaderCircle

@@ -34,7 +34,7 @@ export default function HomePage() {
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
             to={ROUTE_PATHS.projects}
-            className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-paper transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-on-brand transition-opacity hover:opacity-90"
           >
             Ver projetos
             <ArrowRight aria-hidden="true" className="size-4" />
