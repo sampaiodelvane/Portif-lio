@@ -81,7 +81,7 @@ describe('DashboardPage — destaques', () => {
     expect(names).toEqual([
       'Gestão de Vendas e Serviços - Empresa de Monitoramento',
       'Empresa de Higienização',
-      'Adega Bordô',
+      'Elo Seguro',
     ])
   })
 })

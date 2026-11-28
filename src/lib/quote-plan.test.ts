@@ -112,3 +112,18 @@ describe('formatWeeks', () => {
     expect(formatWeeks(2.5)).toBe('2,5 semanas')
   })
 })
+
+describe('opções novas do checklist', () => {
+  it('avaliações reais pedem as avaliações que o cliente já tem', () => {
+    expect(assetIds(['avaliacoes-reais'], 'landing')).toContain('avaliacoes')
+  })
+
+  it('dispositivo com sensor pede os requisitos e sugere o Elo Seguro como base', () => {
+    expect(assetIds(['dispositivo-iot'], 'loja')).toContain('dispositivo')
+    const [best] = suggestReferences({
+      kind: 'app',
+      features: ['qr-code', 'alertas', 'localizacao', 'dispositivo-iot'],
+    })
+    expect(best?.project.slug).toBe('elo-seguro')
+  })
+})
